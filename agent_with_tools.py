@@ -68,7 +68,7 @@ def get_agent():
     """Initialize agent on first request (lazy loading)."""
     global _agent
     if _agent is None:
-        model = BedrockModel(model_id="us.amazon.nova-pro-v1:0")
+        model = BedrockModel(model_id="us.amazon.nova-lite-v1:0")
         _agent = Agent(
             model=model,
             system_prompt="""You are Wanderly, a friendly travel assistant. Help users plan trips,
