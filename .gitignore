@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+
+# AgentCore generated files (contain your account ID)
+.bedrock_agentcore/
+.bedrock_agentcore.yaml
+
+# Environment files (contain secrets)
+.env
+
+# Build artifacts
+*.zip
