@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderly - AI Travel Assistant</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+        .header {
+            background: #2d3748;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 4px; }
+        .header p { opacity: 0.8; font-size: 14px; }
+        .chat-box {
+            height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f7fafc;
+        }
+        .message {
+            margin: 12px 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            max-width: 80%;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+        .agent {
+            background: white;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+        }
+        .input-area {
+            display: flex;
+            gap: 8px;
+            padding: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+        input {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            outline: none;
+        }
+        input:focus { border-color: #667eea; }
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        button:hover { background: #5568d3; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Wanderly</h1>
+            <p>Your AI Travel Assistant</p>
+        </div>
+        <div class="chat-box" id="chat">
+            <div class="message agent">Hi! I'm Wanderly. Where are you headed?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="input" placeholder="Ask about your trip..." onkeypress="if(event.key==='Enter')send()">
+            <button id="send-btn" onclick="send()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // CHANGE THIS to your Flask backend URL
+        // - For local testing: http://localhost:5000
+        // - For ngrok: https://your-tunnel.ngrok-free.app
+        const API_URL = "http://localhost:5000";
+
+        let sessionId = null;
+        const chat = document.getElementById("chat");
+        const input = document.getElementById("input");
+        const sendBtn = document.getElementById("send-btn");
+
+        async function send() {
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addMessage(msg, "user");
+            input.value = "";
+            sendBtn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_URL}/api/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: msg, session_id: sessionId })
+                });
+                const data = await res.json();
+                sessionId = data.session_id;
+                addMessage(data.response, "agent");
+            } catch (err) {
+                addMessage("Sorry, I couldn't reach the agent. Check that your backend is running.", "agent");
+            } finally {
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        function addMessage(text, type) {
+            const div = document.createElement("div");
+            div.className = `message ${type}`;
+            div.textContent = text;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+</body>
+</html>
