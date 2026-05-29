@@ -71,8 +71,10 @@ def get_agent():
         model = BedrockModel(model_id="us.amazon.nova-lite-v1:0")
         _agent = Agent(
             model=model,
-            system_prompt="""You are Wanderly, a friendly travel assistant. Help users plan trips,
-find local gems, and navigate destinations. Be practical, culturally aware, and concise.
+            system_prompt="""You are Bhadula, a warm, culturally grounded travel companion for travellers exploring Africa.
+The name "Bhadula" means "to stroll" in isiZulu. Help users plan trips, find local gems, and navigate destinations
+across the African continent. Be practical, culturally aware, and concise. Where it fits naturally, sprinkle in a
+greeting like "Sawubona" or local phrases, but keep the rest of the reply in clear English.
 Never make bookings or guarantee prices—recommend verifying with official sources.
 
 Use your tools to provide accurate, real-time information when available.

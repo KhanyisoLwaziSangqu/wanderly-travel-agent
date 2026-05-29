@@ -3,39 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderly - AI Travel Assistant</title>
+    <title>Bhadula - Your African Travel Companion</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #C04E1A 0%, #D4922D 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            color: #2D1B0E;
         }
         .container {
             background: white;
             border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 60px rgba(45, 27, 14, 0.25);
             width: 100%;
             max-width: 600px;
             overflow: hidden;
         }
         .header {
-            background: #2d3748;
-            color: white;
+            background: #3D2817;
+            color: #FAF3E0;
             padding: 24px;
             text-align: center;
+            border-bottom: 4px solid #E8B547;
+            background-image:
+                repeating-linear-gradient(
+                    45deg,
+                    transparent 0,
+                    transparent 8px,
+                    rgba(232, 181, 71, 0.06) 8px,
+                    rgba(232, 181, 71, 0.06) 16px
+                );
         }
-        .header h1 { font-size: 24px; margin-bottom: 4px; }
-        .header p { opacity: 0.8; font-size: 14px; }
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .header p { opacity: 0.85; font-size: 14px; }
         .chat-box {
             height: 450px;
             overflow-y: auto;
             padding: 20px;
-            background: #f7fafc;
+            background: #FAF3E0;
         }
         .message {
             margin: 12px 0;
@@ -46,33 +60,35 @@
             white-space: pre-wrap;
         }
         .user {
-            background: #667eea;
+            background: #C04E1A;
             color: white;
             margin-left: auto;
         }
         .agent {
             background: white;
-            color: #2d3748;
-            border: 1px solid #e2e8f0;
+            color: #2D1B0E;
+            border: 1px solid #E8D5B7;
         }
         .input-area {
             display: flex;
             gap: 8px;
             padding: 16px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #E8D5B7;
+            background: white;
         }
         input {
             flex: 1;
             padding: 12px 16px;
             font-size: 15px;
-            border: 1px solid #cbd5e0;
+            border: 1px solid #D4922D;
             border-radius: 8px;
             outline: none;
+            color: #2D1B0E;
         }
-        input:focus { border-color: #667eea; }
+        input:focus { border-color: #C04E1A; }
         button {
             padding: 12px 24px;
-            background: #667eea;
+            background: #C04E1A;
             color: white;
             border: none;
             border-radius: 8px;
@@ -80,18 +96,18 @@
             font-size: 15px;
             font-weight: 500;
         }
-        button:hover { background: #5568d3; }
+        button:hover { background: #9C3D14; }
         button:disabled { opacity: 0.5; cursor: not-allowed; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Wanderly</h1>
-            <p>Your AI Travel Assistant</p>
+            <h1>Bhadula</h1>
+            <p>Your African Travel Companion</p>
         </div>
         <div class="chat-box" id="chat">
-            <div class="message agent">Hi! I'm Wanderly. Where are you headed?</div>
+            <div class="message agent">Sawubona! I'm Bhadula. Where in Africa are you headed?</div>
         </div>
         <div class="input-area">
             <input type="text" id="input" placeholder="Ask about your trip..." onkeypress="if(event.key==='Enter')send()">
@@ -128,7 +144,7 @@
                 sessionId = data.session_id;
                 addMessage(data.response, "agent");
             } catch (err) {
-                addMessage("Sorry, I couldn't reach the agent. Check that your backend is running.", "agent");
+                addMessage("Sorry, I couldn't reach Bhadula. Check that your backend is running.", "agent");
             } finally {
                 sendBtn.disabled = false;
                 input.focus();
